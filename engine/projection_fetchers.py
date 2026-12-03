@@ -1035,7 +1035,7 @@ class SleeperStatsFetcher(BaseFetcher):
         recent_cutoff = max(1, completed_weeks[-1] - 3) if completed_weeks else 1
         player_stats = {}
         for wk, w_dict in weekly_data:
-            wk_weight = 2.0 if wk >= recent_cutoff else 1.0
+            wk_weight = 1.25 if wk >= recent_cutoff else 1.0
             for pid, s in w_dict.items():
                 if pid not in player_stats:
                     pinfo = raw_players.get(pid, {})

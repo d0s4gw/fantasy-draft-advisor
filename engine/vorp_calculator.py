@@ -60,7 +60,7 @@ class VORPCalculator:
             res_df["vorp"] = res_df.apply(lambda r: round(r["vorp"] * 1.15 if r["position"] in ["WR", "RB"] and r["vorp"] > 0 else r["vorp"], 2), axis=1)
             res_df["marginal_gain"] = res_df["vorp"]
         elif mode == "FLOOR":
-            res_df["vorp"] = res_df.apply(lambda r: round(r["vorp"] * 1.10 if r["position"] == "QB" and r["vorp"] > 0 else (r["vorp"] * 0.90 if r["position"] in ["WR", "TE"] and r["vorp"] > 0 else r["vorp"]), 2), axis=1)
+            res_df["vorp"] = res_df.apply(lambda r: round(r["vorp"] * 1.10 if r["position"] == "QB" and r["vorp"] > 0 else (r["vorp"] * 0.90 if r["position"] == "TE" and r["vorp"] > 0 else r["vorp"]), 2), axis=1)
             res_df["marginal_gain"] = res_df["vorp"]
 
         res_df = res_df.sort_values(by="vorp", ascending=False).reset_index(drop=True)
